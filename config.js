@@ -140,7 +140,7 @@ window.TAPLINK_CONFIG = {
     {
       id: "telegram",
       icon: "✈️",
-      url: "",
+      url: "https://t.me/Knightsstoryy",
       label: "Telegram",
     },
     {
