@@ -126,16 +126,22 @@ window.TAPLINK_CONFIG = {
   // Официальные каналы проекта (появляются сразу после добавления ссылки)
   socials: [
     {
+      id: "tiktok",
+      icon: "🎵",
+      url: "https://www.tiktok.com/@knightsstory",
+      label: "TikTok",
+    },
+    {
+      id: "instagram",
+      icon: "📸",
+      url: "https://www.instagram.com/knighstsstory/",
+      label: "Instagram",
+    },
+    {
       id: "telegram",
       icon: "✈️",
       url: "",
       label: "Telegram",
-    },
-    {
-      id: "tiktok",
-      icon: "🎵",
-      url: "",
-      label: "TikTok",
     },
     {
       id: "youtube",
