@@ -18,16 +18,16 @@ window.TAPLINK_CONFIG = {
 
   // Ссылка на документ / прайс / форму для заказов (если пусто — кнопка откроет почту)
   orders: {
-    url: "", // опционально: "https://docs.google.com/document/d/..."
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdeYwk61zDqpMk0FiqIC7ydLuLVdN9MlEAiaXI9w_M7rjRFsg/viewform",
     label: {
-      ru: "Заказать рекламу / ролик / коллаб",
-      kz: "Жарнама / ролик / коллабқа тапсырыс беру",
-      en: "Orders, Collabs & Ads",
+      ru: "Форма на заказы и рекламу",
+      kz: "Тапсырыс және жарнама формасы",
+      en: "Orders & Collabs Form",
     },
     sub: {
-      ru: "Нажмите, чтобы написать по заказам и интеграциям",
-      kz: "Тапсырыс пен жарнама бойынша жазу үшін басыңыз",
-      en: "Tap to message about sponsorships & custom videos",
+      ru: "Заполнить заявку на рекламу, интеграцию или ролик",
+      kz: "Жарнама, интеграция немесе роликке өтінім қалдыру",
+      en: "Submit a request for ads, collabs or custom animations",
     },
   },
 
