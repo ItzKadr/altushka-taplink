@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Альтушка × Абушка — Поддержка, заказы и ссылки</title>
+  <meta name="description" content="Официальная страница поддержки, заказов и ссылок проекта Альтушка × Абушка." />
+  <link rel="icon" type="image/png" href="./donate-square.png" />
+  <style>
+    :root {
+      --bg: #0c0916;
+      --card: rgba(24, 18, 42, 0.86);
+      --card-hover: rgba(34, 25, 58, 0.96);
+      --border: rgba(255, 255, 255, 0.12);
+      --pink: #ff4fa3;
+      --gold: #ffe14d;
+      --mint: #34d399;
+      --text: #f8f7fc;
+      --muted: #b5aec9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 79, 163, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(255, 225, 77, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(108, 72, 255, 0.2), transparent 48%),
+        var(--bg);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 79, 163, 0.14);
+      border: 1px solid rgba(255, 79, 163, 0.45);
+      color: #ff9ed0;
+    }
+
+    .langs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #16111e;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 22px 18px 20px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff4fa3 0%, #7c3aed 55%, #ffe14d 100%);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(255, 79, 163, 0.4);
+      border: 2.5px solid rgba(255, 225, 77, 0.55);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 .x { color: var(--pink); }
+
+    .hero p {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 4px 0;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-card {
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-card:active {
+      transform: translateY(0);
+    }
+
+    .btn-card.primary {
+      background: linear-gradient(135deg, rgba(255, 79, 163, 0.28), rgba(124, 58, 237, 0.28));
+      border-color: rgba(255, 79, 163, 0.6);
+      box-shadow: 0 10px 28px rgba(255, 79, 163, 0.18);
+    }
+
+    .btn-card.orders {
+      background: linear-gradient(135deg, rgba(255, 225, 77, 0.16), rgba(24, 18, 42, 0.92));
+      border-color: rgba(255, 225, 77, 0.45);
+    }
+
+    .btn-card.disabled {
+      opacity: 0.56;
+      border-style: dashed;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .btn-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .btn-sub {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .arrow {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .social-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .social-btn.disabled {
+      opacity: 0.5;
+      border-style: dashed;
+    }
+
+    .footer {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(18px);
+      background: #141022;
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="pill" id="badge">ПОДДЕРЖКА И ЗАКАЗЫ</div>
+      <div class="langs" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="avatar">
+        <img src="./donate-square.png" alt="Альтушка × Абушка" />
+      </div>
+      <h1>Альтушка <span class="x">×</span> Абушка</h1>
+      <p id="tagline"></p>
+    </section>
+
+    <div class="section-title" id="sec-donate"></div>
+    <section class="stack" id="donations-list"></section>
+
+    <div class="section-title" id="sec-work"></div>
+    <section class="stack" id="work-list"></section>
+
+    <div class="section-title" id="sec-social"></div>
+    <section class="social-row" id="socials-list"></section>
+
+    <footer class="footer" id="footer-note"></footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./config.js"></script>
+  <script>
+    const UI = {
+      ru: {
+        secDonate: "Поддержать проект (из любой страны)",
+        secWork: "Заказы и связь",
+        secSocial: "Наши площадки",
+        emailTitle: "Почта для заказов и коллабов",
+        emailSub: "Нажмите, чтобы скопировать адрес или написать",
+        soon: "Ссылка ещё не добавлена в config.js",
+        copied: "Скопировано: ",
+        footer: "🔒 Телефон, карта и личные данные авторов скрыты — платежи проходят через защищённые сервисы.",
+      },
+      kz: {
+        secDonate: "Жобаны қолдау (кез келген елден)",
+        secWork: "Тапсырыс және байланыс",
+        secSocial: "Біздің арналар",
+        emailTitle: "Тапсырыс пен жарнама поштасы",
+        emailSub: "Көшіру немесе жазу үшін басыңыз",
+        soon: "Сілтеме config.js файлына әлі қосылмаған",
+        copied: "Көшірілді: ",
+        footer: "🔒 Авторлардың телефоны мен карта нөмірі жасырылған — төлемдер қорғалған сервистер арқылы өтеді.",
+      },
+      en: {
+        secDonate: "Support the Project (Worldwide)",
+        secWork: "Orders & Business",
+        secSocial: "Official Channels",
+        emailTitle: "Business & Orders Email",
+        emailSub: "Tap to copy email address",
+        soon: "Link not set in config.js yet",
+        copied: "Copied: ",
+        footer: "🔒 Phone number and bank card details are hidden — donations are processed securely via third-party gateways.",
+      },
+    };
+
+    let lang = "ru";
+    const cfg = window.TAPLINK_CONFIG || {};
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
+
+    function t(val) {
+      if (!val) return "";
+      if (typeof val === "string") return val;
+      return val[lang] || val.ru || val.en || "";
+    }
+
+    async function copyText(val) {
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast(UI[lang].copied + val);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(UI[lang].copied + val);
+      }
+    }
+
+    function makeCard({ icon, title, sub, cls = "", arrow = "→", onClick, href }) {
+      const el = document.createElement(href ? "a" : "button");
+      el.className = `btn-card ${cls}`.trim();
+      if (href) {
+        el.href = href;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      } else {
+        el.type = "button";
+        el.addEventListener("click", onClick);
+      }
+      el.innerHTML = `
+        <div class="icon-box">${icon}</div>
+        <div class="btn-text">
+          <div class="btn-title"></div>
+          <div class="btn-sub"></div>
+        </div>
+        <div class="arrow">${arrow}</div>
+      `;
+      el.querySelector(".btn-title").textContent = title;
+      el.querySelector(".btn-sub").textContent = sub;
+      return el;
+    }
+
+    function render() {
+      const u = UI[lang];
+      document.documentElement.lang = lang === "kz" ? "kk" : lang;
+      document.getElementById("badge").textContent = t(cfg.brand?.badge) || "SUPPORT";
+      document.getElementById("tagline").textContent = t(cfg.brand?.tagline);
+      document.getElementById("sec-donate").textContent = u.secDonate;
+      document.getElementById("sec-work").textContent = u.secWork;
+      document.getElementById("sec-social").textContent = u.secSocial;
+      document.getElementById("footer-note").textContent = u.footer;
+
+      const donList = document.getElementById("donations-list");
+      donList.innerHTML = "";
+      (cfg.donations || []).forEach((item) => {
+        const raw = item.type === "copy" ? item.value : item.url;
+        const ready = Boolean(raw && raw.trim());
+        if (!ready) return;
+
+        if (item.type === "copy") {
+          donList.appendChild(makeCard({
+            icon: item.icon,
+            title: t(item.title),
+            sub: `${t(item.sub)} (${raw.slice(0, 6)}…${raw.slice(-4)})`,
+            cls: item.style || "",
+            arrow: "⧉",
+            onClick: () => copyText(raw),
+          }));
+        } else {
+          donList.appendChild(makeCard({
+            icon: item.icon,
+            title: t(item.title),
+            sub: t(item.sub),
+            cls: item.style || "",
+            href: raw,
+          }));
+        }
+      });
+
+      const workList = document.getElementById("work-list");
+      workList.innerHTML = "";
+      const emailReady = Boolean(cfg.contactEmail && cfg.contactEmail.trim());
+      if (cfg.orders) {
+        const ordersReady = Boolean(cfg.orders.url && cfg.orders.url.trim());
+        const mailSubject = encodeURIComponent("Заказ / Реклама — Альтушка × Абушка");
+        const orderHref = ordersReady
+          ? cfg.orders.url
+          : emailReady
+            ? `mailto:${cfg.contactEmail}?subject=${mailSubject}`
+            : undefined;
+        if (orderHref) {
+          workList.appendChild(makeCard({
+            icon: "📄",
+            title: t(cfg.orders.label),
+            sub: t(cfg.orders.sub),
+            cls: "orders",
+            href: orderHref,
+          }));
+        }
+      }
+
+      if (emailReady) {
+        workList.appendChild(makeCard({
+          icon: "✉️",
+          title: u.emailTitle,
+          sub: `${cfg.contactEmail} — ${u.emailSub}`,
+          arrow: "⧉",
+          onClick: () => copyText(cfg.contactEmail),
+        }));
+      }
+
+      const activeSocials = (cfg.socials || []).filter((s) => Boolean(s.url && s.url.trim()));
+      const secSocialEl = document.getElementById("sec-social");
+      const socList = document.getElementById("socials-list");
+      socList.innerHTML = "";
+      if (activeSocials.length === 0) {
+        secSocialEl.style.display = "none";
+        socList.style.display = "none";
+      } else {
+        secSocialEl.style.display = "";
+        socList.style.display = "grid";
+        socList.style.gridTemplateColumns = `repeat(${Math.min(3, activeSocials.length)}, 1fr)`;
+        activeSocials.forEach((s) => {
+          const a = document.createElement("a");
+          a.className = "social-btn";
+          a.href = s.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<span style="font-size:20px">${s.icon}</span><span>${s.label}</span>`;
+          socList.appendChild(a);
+        });
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
